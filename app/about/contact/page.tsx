@@ -4,7 +4,8 @@ import { Breadcrumbs } from "@/components/editorial/breadcrumbs";
 import { ContactForm } from "@/components/site/contact-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Info } from "@/components/ui/icons";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { absoluteUrl, buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact The Motoring Index",
@@ -50,10 +51,11 @@ export default function ContactPage() {
             "@context": "https://schema.org",
             "@type": "ContactPage",
             name: "Contact The Motoring Index",
-            url: "https://themotoringindex.com/about/contact",
+            url: absoluteUrl("/about/contact"),
             about: {
               "@type": "NewsMediaOrganization",
               name: "The Motoring Index",
+              email: site.email,
             },
           },
         ]}
@@ -74,7 +76,7 @@ export default function ContactPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-graphite">
             Corrections, editorial questions, commercial enquiries and accessibility reports all
-            reach the same small editorial team. Choose the route that fits and include the detail
+            reach the publisher's editorial team. Choose the route that fits and include the detail
             we need to act.
           </p>
         </div>
@@ -106,6 +108,17 @@ export default function ContactPage() {
           <aside className="space-y-7">
             <div className="border border-line bg-white p-5">
               <p className="eyebrow mb-3">Where messages go</p>
+              <p className="mb-3 text-xs leading-relaxed text-graphite">
+                The dedicated Motoring Index mailbox is being set up. Until it is active, messages
+                go to the publisher's Digital Infohub inbox at{" "}
+                <a
+                  href={`mailto:${site.email}`}
+                  className="underline decoration-line underline-offset-2 hover:text-accent"
+                >
+                  {site.email}
+                </a>
+                .
+              </p>
               <ul className="space-y-3 text-sm">
                 <li>
                   <span className="block font-medium text-ink">Editorial &amp; corrections</span>
@@ -134,8 +147,10 @@ export default function ContactPage() {
               <p className="text-sm leading-relaxed text-graphite">
                 This is a launch build of the publication. No phone number, registered office,
                 company number or DPO has been invented for this page because those details have not
-                been supplied. Operational contact details and any statutory disclosures will be
-                confirmed here before the site is presented as a live commercial publication.
+                been supplied. The dedicated editorial mailbox is not active yet; messages currently
+                reach the publisher's Digital Infohub inbox. Full contact details and any statutory
+                disclosures will be confirmed here before the site is presented as a live commercial
+                publication.
               </p>
             </div>
 

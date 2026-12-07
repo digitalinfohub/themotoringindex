@@ -89,7 +89,7 @@ export function organizationSchema() {
     "@context": "https://schema.org",
     "@type": "NewsMediaOrganization",
     name: site.name,
-    url: site.url,
+    url: absoluteUrl("/"),
     slogan: site.tagline,
     description: site.description,
     foundingDate: site.founded,
@@ -105,7 +105,7 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: site.name,
-    url: site.url,
+    url: absoluteUrl("/"),
     description: site.description,
     inLanguage: "en-GB",
     publisher: { "@type": "Organization", name: site.name },
@@ -152,7 +152,7 @@ export function articleSchema(article: Article) {
     publisher: {
       "@type": "NewsMediaOrganization",
       name: site.name,
-      url: site.url,
+      url: absoluteUrl("/"),
     },
   };
 }
@@ -174,7 +174,7 @@ export function reviewSchema(review: Review) {
     publisher: {
       "@type": "NewsMediaOrganization",
       name: site.name,
-      url: site.url,
+      url: absoluteUrl("/"),
     },
     reviewRating: {
       "@type": "Rating",

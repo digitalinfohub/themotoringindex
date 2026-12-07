@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { ArrowUpRight, Check } from "@/components/ui/icons";
+import { site } from "@/lib/site";
 
 const topics = [
   { value: "editorial", label: "Editorial enquiry" },
@@ -12,7 +13,7 @@ const topics = [
   { value: "privacy", label: "Privacy or data request" },
 ];
 
-const recipient = "editorial@themotoringindex.com";
+const recipient = site.email;
 
 export function ContactForm() {
   const id = useId();
@@ -55,7 +56,7 @@ export function ContactForm() {
       "",
       message.trim(),
       "",
-      "Sent via the contact page at themotoringindex.com",
+      "Sent via The Motoring Index contact page.",
     ].join("\n");
 
     const mailto = `mailto:${recipient}?subject=${encodeURIComponent(

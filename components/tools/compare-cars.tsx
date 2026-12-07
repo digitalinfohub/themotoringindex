@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { vehicles } from "@/lib/vehicles";
 import type { Vehicle } from "@/lib/content/types";
@@ -88,7 +87,6 @@ function SpecRowView({ row, selected }: { row: Row; selected: Vehicle[] }) {
 }
 
 export function CompareCars({ initialIds = [] }: { initialIds?: string[] }) {
-  const pathname = usePathname();
   const [selectedIds, setSelectedIds] = useState<string[]>(
     initialIds.filter((id) => vehicles.some((vehicle) => vehicle.id === id)).slice(0, MAX_CARS),
   );
@@ -110,8 +108,12 @@ export function CompareCars({ initialIds = [] }: { initialIds?: string[] }) {
     const query = selected.length
       ? `?cars=${selected.map((car) => car.id).join(",")}`
       : "";
-    window.history.replaceState(null, "", `${pathname}${query}`);
-  }, [selected, pathname]);
+    // Keep the current deployment path (including the GitHub Pages base path)
+    // so a shared or reloaded comparison URL still resolves.
+    const url = new URL(window.location.href);
+    url.search = query;
+    window.history.replaceState(null, "", url);
+  }, [selected]);
 
   useEffect(() => {
     if (!notice) return;

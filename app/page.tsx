@@ -86,6 +86,9 @@ export default function HomePage() {
                   sizes="(min-width: 1024px) 66vw, 100vw"
                   className="object-cover transition-transform duration-[900ms] ease-editorial group-hover:scale-[1.02]"
                 />
+                <span className="absolute left-2 top-2 bg-paper/95 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-[0.1em] text-graphite backdrop-blur">
+                  Illustrative image
+                </span>
               </div>
               <h1 className="mt-6 max-w-4xl text-[2.1rem] font-semibold leading-[1.02] tracking-[-0.035em] transition-colors duration-300 group-hover:text-accent sm:text-[2.85rem] lg:text-[3.15rem]">
                 {lead.title}
@@ -295,6 +298,9 @@ export default function HomePage() {
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
+              <span className="absolute left-3 top-3 bg-paper/95 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-[0.1em] text-graphite backdrop-blur">
+                Illustrative image
+              </span>
             </div>
             <div className="absolute -bottom-6 left-4 right-4 flex flex-wrap items-end justify-between gap-4 border border-line bg-paper p-5 shadow-card sm:left-8 sm:right-auto sm:w-[300px]">
               <div>
@@ -398,6 +404,9 @@ export default function HomePage() {
               className="object-cover opacity-55"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
+            <span className="absolute left-3 top-3 border border-paper/20 bg-ink/70 px-2 py-1 font-mono text-[0.5rem] uppercase tracking-[0.1em] text-paper/80 backdrop-blur">
+              Illustrative image
+            </span>
             <div className="relative">
               <p className="font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-accent-light">
                 Electric vehicle centre

@@ -584,8 +584,8 @@ export function AdminShell({ seedStore }: { seedStore: AdminStore }) {
                   </Link>
                 </p>
                 <p className="inline-flex items-center gap-1.5">
-                  <Info className="h-3 w-3" /> No authentication in this build. Do not deploy the
-                  desk publicly in this state.
+                  <Info className="h-3 w-3" /> Preview desk · no login · edits stay in this browser
+                  and are never published.
                 </p>
               </footer>
             </div>

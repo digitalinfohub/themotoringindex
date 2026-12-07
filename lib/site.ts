@@ -4,11 +4,11 @@ export const site = {
   tagline: "Cars. Reviews. Knowledge.",
   description:
     "Independent UK motoring publication: researched car reviews, practical buying and selling guides, and free tools for financing, running and renting a car.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://themotoringindex.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://digitalinfohub.github.io",
   locale: "en_GB",
   publisher: "The Motoring Index",
   founded: "2026",
-  email: "editorial@themotoringindex.com",
+  email: "services@digitalinfohub.net",
   disclaimer:
     "The Motoring Index is an independent publication. Calculators provide illustrative estimates, not financial advice, quotations or lending decisions.",
   digitalInfohub: {
@@ -130,7 +130,6 @@ export const footerColumns: { title: string; links: NavChild[] }[] = [
       { label: "Editorial standards", href: "/about/editorial-standards" },
       { label: "Corrections policy", href: "/about/corrections-policy" },
       { label: "Contact", href: "/about/contact" },
-      { label: "Admin: content desk", href: "/admin" },
     ],
   },
   {

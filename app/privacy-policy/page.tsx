@@ -61,9 +61,9 @@ export default function PrivacyPolicyPage() {
 
       <h2 id="scope">Scope of this policy</h2>
       <p>
-        This policy covers themotoringindex.com and its pages, tools and editorial content. It does
-        not cover third-party websites we link to, including manufacturer sites, government services,
-        charging networks and{" "}
+        This policy covers The Motoring Index website and its pages, tools and editorial content.
+        It does not cover third-party websites we link to, including manufacturer sites,
+        government services, charging networks and{" "}
         <a href="https://digitalinfohub.net" target="_blank" rel="noopener noreferrer">
           Digital Infohub
         </a>
