@@ -390,14 +390,14 @@ export function AdminShell({ seedStore }: { seedStore: AdminStore }) {
               >
                 Import
               </button>
-              <a
+              <Link
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 border border-transparent px-1.5 py-1.5 text-[0.6875rem] text-paper/70 transition-colors hover:text-paper"
               >
                 View site <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              </Link>
             </div>
           </div>
         </header>

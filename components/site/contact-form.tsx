@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import { ArrowUpRight, Check } from "@/components/ui/icons";
 
@@ -139,19 +140,19 @@ export function ContactForm() {
           </select>
           <p className="field-hint">
             Corrections are handled under our{" "}
-            <a
+            <Link
               href="/about/corrections-policy"
               className="underline decoration-line underline-offset-2 hover:text-accent"
             >
               corrections policy
-            </a>
+            </Link>
             . Accessibility reports are handled under our{" "}
-            <a
+            <Link
               href="/accessibility"
               className="underline decoration-line underline-offset-2 hover:text-accent"
             >
               accessibility statement
-            </a>
+            </Link>
             .
           </p>
         </div>

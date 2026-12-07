@@ -1,5 +1,6 @@
 import { Marked, type RendererObject, type Tokens } from "marked";
 import { slugifyHeading } from "@/lib/markdown";
+import { withBasePath } from "@/lib/paths";
 
 const marked = new Marked({
   gfm: true,
@@ -20,7 +21,7 @@ const renderer: RendererObject = {
   },
   link(this: { parser: { parseInline: (tokens: Tokens.Generic[]) => string } }, token: Tokens.Link) {
     const text = this.parser.parseInline(token.tokens);
-    const href = token.href.replace(/"/g, "&quot;");
+    const href = withBasePath(token.href).replace(/"/g, "&quot;");
     const external = /^https?:\/\//i.test(href);
     const attrs = external
       ? ' target="_blank" rel="noopener noreferrer"'
@@ -30,7 +31,7 @@ const renderer: RendererObject = {
   },
   image(token: Tokens.Image) {
     const alt = token.text.replace(/"/g, "&quot;");
-    return `<img src="${token.href}" alt="${alt}" loading="lazy" decoding="async" />`;
+    return `<img src="${withBasePath(token.href)}" alt="${alt}" loading="lazy" decoding="async" />`;
   },
 };
 

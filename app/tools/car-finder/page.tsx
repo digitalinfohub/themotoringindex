@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/editorial/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
-import { CarFinder } from "@/components/tools/car-finder";
+import { CarFinderPageClient } from "@/components/tools/car-finder-page-client";
 import { ArrowRight, Car, Check, Info } from "@/components/ui/icons";
 import { buildMetadata, absoluteUrl } from "@/lib/seo";
 import { vehicles } from "@/lib/vehicles";
@@ -32,14 +33,7 @@ const relatedTools = [
   },
 ];
 
-type Props = {
-  searchParams: Promise<{ q?: string | string[] }>;
-};
-
-export default async function CarFinderPage({ searchParams }: Props) {
-  const params = await searchParams;
-  const query = Array.isArray(params.q) ? params.q[0] : (params.q ?? "");
-
+export default function CarFinderPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -111,7 +105,17 @@ export default async function CarFinderPage({ searchParams }: Props) {
 
       <div className="shell py-9 sm:py-12">
         <div className="mx-auto max-w-5xl">
-          <CarFinder initialQuery={query} />
+          <Suspense
+            fallback={
+              <div
+                className="h-64 border border-line bg-white/60"
+                aria-label="Loading car finder"
+                role="status"
+              />
+            }
+          >
+            <CarFinderPageClient />
+          </Suspense>
         </div>
       </div>
 

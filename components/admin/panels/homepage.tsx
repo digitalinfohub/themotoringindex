@@ -12,6 +12,7 @@ import {
 import type { HomepageSettings } from "@/components/admin/types";
 import { tools } from "@/lib/site";
 import { formatNumber } from "@/lib/format";
+import { withBasePath } from "@/lib/paths";
 import { Check, Minus, Plus, Reset } from "@/components/ui/icons";
 
 export function HomepagePanel() {
@@ -119,7 +120,7 @@ export function HomepagePanel() {
               <div className="mt-3 flex gap-3 border border-line bg-white p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={lead.image}
+                  src={withBasePath(lead.image)}
                   alt={lead.imageAlt}
                   className="h-16 w-24 shrink-0 object-cover"
                 />
@@ -263,7 +264,7 @@ export function HomepagePanel() {
                 <div className="border-b border-line">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={lead.image}
+                    src={withBasePath(lead.image)}
                     alt={lead.imageAlt}
                     className="aspect-[16/9] w-full object-cover"
                   />

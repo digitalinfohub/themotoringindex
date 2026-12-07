@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ToolPage } from "@/components/tools/tool-page";
 import { FuelCostCalculator } from "@/components/tools/fuel-cost-calculator";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -59,9 +60,9 @@ export default function FuelCostCalculatorPage() {
             <p>
               Fuel is only one cost of driving. Tyres, servicing, insurance, tax, depreciation,
               parking and tolls are separate. Use the{" "}
-              <a href="/tools/running-cost-calculator">running cost calculator</a> for the full
+              <Link href="/tools/running-cost-calculator">running cost calculator</Link> for the full
               picture, and the{" "}
-              <a href="/tools/ev-charging-calculator">EV charging calculator</a> if you are
+              <Link href="/tools/ev-charging-calculator">EV charging calculator</Link> if you are
               comparing an electric car.
             </p>
           </>

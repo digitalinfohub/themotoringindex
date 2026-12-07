@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAdmin } from "@/components/admin/context";
 import {
@@ -314,14 +315,14 @@ export function SeoPanel() {
           >
             Copy JSON-LD
           </Button>
-          <a
+          <Link
             href={preview ? articlePath(preview) : "/"}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center border border-ink/25 bg-white px-3.5 py-2 text-[0.8125rem] font-medium text-ink transition-colors hover:border-ink hover:bg-paper"
           >
             Open public page
-          </a>
+          </Link>
         </div>
       </Panel>
     </div>

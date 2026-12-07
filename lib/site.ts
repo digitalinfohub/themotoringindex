@@ -4,7 +4,7 @@ export const site = {
   tagline: "Cars. Reviews. Knowledge.",
   description:
     "Independent UK motoring publication: researched car reviews, practical buying and selling guides, and free tools for financing, running and renting a car.",
-  url: "https://themotoringindex.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://themotoringindex.com",
   locale: "en_GB",
   publisher: "The Motoring Index",
   founded: "2026",

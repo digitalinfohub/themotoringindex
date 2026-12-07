@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ToolPage } from "@/components/tools/tool-page";
 import { SavingsCalculator } from "@/components/tools/savings-calculator";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -53,7 +54,7 @@ export default function SavingsCalculatorPage() {
               Saving the deposit is only one part of buying a car. Insurance, the first service,
               tax, fuel or charging, and a small repairs fund all arrive after the keys change
               hands. Those costs are not part of this deposit calculation; use the{" "}
-              <a href="/tools/running-cost-calculator">running cost calculator</a> to plan for
+              <Link href="/tools/running-cost-calculator">running cost calculator</Link> to plan for
               them separately.
             </p>
           </>

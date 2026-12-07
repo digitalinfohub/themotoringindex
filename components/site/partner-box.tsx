@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { site } from "@/lib/site";
 
@@ -33,12 +34,12 @@ export function PartnerBox({ compact = false }: { compact?: boolean }) {
       </a>
       <p className="mt-4 border-t border-line pt-3 text-[0.6875rem] leading-relaxed text-graphite">
         This is a partner feature. It is not an independent editorial recommendation. Read our{" "}
-        <a
+        <Link
           href="/sponsored-content-policy"
           className="underline underline-offset-2 hover:text-accent"
         >
           sponsored content policy
-        </a>
+        </Link>
         .
       </p>
     </aside>

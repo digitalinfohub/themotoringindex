@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { withBasePath } from "@/lib/paths";
 import type { Article, Review } from "@/lib/content/types";
 import { categoryById } from "@/lib/content/taxonomy";
 import { reviewVehicle } from "@/lib/content/reviews";
@@ -17,7 +18,7 @@ type MetaInput = {
 };
 
 export const absoluteUrl = (path: string) =>
-  new URL(path, site.url).toString();
+  new URL(withBasePath(path), site.url).toString();
 
 export function buildMetadata({
   title,
@@ -109,7 +110,7 @@ export function websiteSchema() {
     publisher: { "@type": "Organization", name: site.name },
     potentialAction: {
       "@type": "SearchAction",
-      target: `${site.url}/search?q={search_term_string}`,
+      target: `${absoluteUrl("/search")}?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };

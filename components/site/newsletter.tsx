@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Check } from "@/components/ui/icons";
 
@@ -95,9 +96,9 @@ export function Newsletter({ tone = "light" }: { tone?: "light" | "dark" }) {
       >
         The Index, weekly: one email, the stories and tools worth your time. No data is sent
         from this preview build. Read our{" "}
-        <a href="/privacy-policy" className="underline underline-offset-2 hover:text-accent">
+        <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-accent">
           privacy policy
-        </a>
+        </Link>
         .
       </p>
     </form>

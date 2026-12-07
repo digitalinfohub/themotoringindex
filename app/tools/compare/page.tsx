@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ToolPage } from "@/components/tools/tool-page";
-import { CompareCars } from "@/components/tools/compare-cars";
+import { ComparePageClient } from "@/components/tools/compare-page-client";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildMetadata, toolSchema } from "@/lib/seo";
 import { vehicles } from "@/lib/vehicles";
@@ -12,19 +13,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/tools/compare",
 });
 
-type Props = {
-  searchParams: Promise<{ cars?: string | string[] }>;
-};
-
-export default async function ComparePage({ searchParams }: Props) {
-  const params = await searchParams;
-  const raw = Array.isArray(params.cars) ? params.cars[0] : params.cars;
-  const initialIds = (raw ?? "")
-    .split(",")
-    .map((id) => id.trim())
-    .filter((id) => vehicles.some((vehicle) => vehicle.id === id))
-    .slice(0, 3);
-
+export default function ComparePage() {
   return (
     <>
       <JsonLd
@@ -76,7 +65,17 @@ export default async function ComparePage({ searchParams }: Props) {
           "A car that leads one row may trail another. The tool deliberately does not produce an overall winner.",
         ]}
       >
-        <CompareCars initialIds={initialIds} />
+        <Suspense
+          fallback={
+            <div
+              className="h-64 border border-line bg-white/60"
+              aria-label="Loading comparison"
+              role="status"
+            />
+          }
+        >
+          <ComparePageClient />
+        </Suspense>
       </ToolPage>
     </>
   );

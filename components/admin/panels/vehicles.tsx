@@ -13,6 +13,7 @@ import {
   TextField,
 } from "@/components/admin/ui";
 import { formatCurrency, formatNumber } from "@/lib/format";
+import { withBasePath } from "@/lib/paths";
 import { validateVehicle, type FieldErrors } from "@/components/admin/store";
 import type { Vehicle } from "@/lib/content/types";
 import { ArrowRight, Reset } from "@/components/ui/icons";
@@ -124,7 +125,7 @@ export function VehiclesPanel() {
                       <div className="h-10 w-14 shrink-0 overflow-hidden bg-fog">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={vehicle.image}
+                          src={withBasePath(vehicle.image)}
                           alt=""
                           className="h-full w-full object-cover"
                           loading="lazy"

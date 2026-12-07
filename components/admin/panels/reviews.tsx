@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Markdown } from "@/components/editorial/markdown";
+import { withBasePath } from "@/lib/paths";
 import { useAdmin } from "@/components/admin/context";
 import {
   Button,
@@ -427,7 +428,7 @@ export function ReviewsPanel() {
                   <div className="border border-line bg-white p-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={vehicle.image}
+                      src={withBasePath(vehicle.image)}
                       alt={vehicle.imageAlt}
                       className="h-28 w-full object-cover"
                     />

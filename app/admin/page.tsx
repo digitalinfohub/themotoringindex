@@ -1,8 +1,6 @@
 import { AdminShell } from "@/components/admin/admin-shell";
 import { createSeedStore } from "@/components/admin/seed";
 
-export const dynamic = "force-dynamic";
-
 export default function AdminPage() {
   const seedStore = createSeedStore();
 

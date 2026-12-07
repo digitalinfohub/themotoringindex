@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ToolPage } from "@/components/tools/tool-page";
 import { RunningCostCalculator } from "@/components/tools/running-cost-calculator";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -49,7 +50,7 @@ export default function RunningCostCalculatorPage() {
             <p>
               The total is shown for the year, the month and the mile. It deliberately excludes
               depreciation, because depreciation is not a cash bill during the year; our{" "}
-              <a href="/tools/depreciation-calculator">depreciation estimator</a> covers that
+              <Link href="/tools/depreciation-calculator">depreciation estimator</Link> covers that
               separately.
             </p>
           </>

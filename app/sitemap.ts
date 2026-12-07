@@ -1,11 +1,15 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
+import { basePath } from "@/lib/paths";
 import { articles, articleHref } from "@/lib/content/articles";
 import { reviews } from "@/lib/content/reviews";
 import { manufacturerSlug, manufacturers } from "@/lib/vehicles";
 import { tools } from "@/lib/site";
 
-const base = site.url;
+export const dynamic = "force-static";
+
+const base = `${site.url.replace(/\/$/, "")}${basePath}`;
+const pageUrl = (path: string) => `${base}${path === "/" ? "/" : `${path}/`}`;
 
 const staticPaths: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
@@ -51,35 +55,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-12-07T09:00:00Z");
 
   const staticEntries = staticPaths.map((entry) => ({
-    url: `${base}${entry.path}`,
+    url: pageUrl(entry.path),
     lastModified: now,
     changeFrequency: entry.path === "/" ? ("daily" as const) : ("weekly" as const),
     priority: entry.priority,
   }));
 
   const articleEntries = articles.map((article) => ({
-    url: `${base}${articleHref(article)}`,
+    url: pageUrl(articleHref(article)),
     lastModified: new Date(article.updatedAt ?? article.publishedAt),
     changeFrequency: "monthly" as const,
     priority: article.lead ? 0.9 : 0.7,
   }));
 
   const reviewEntries = reviews.map((review) => ({
-    url: `${base}/reviews/${review.slug}`,
+    url: pageUrl(`/reviews/${review.slug}`),
     lastModified: new Date(review.updatedAt ?? review.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
   const manufacturerEntries = manufacturers.map((manufacturer) => ({
-    url: `${base}/reviews/manufacturers/${manufacturerSlug(manufacturer)}`,
+    url: pageUrl(`/reviews/manufacturers/${manufacturerSlug(manufacturer)}`),
     lastModified: now,
     changeFrequency: "weekly" as const,
     priority: 0.5,
   }));
 
   const toolEntries = tools.map((tool) => ({
-    url: `${base}${tool.href}`,
+    url: pageUrl(tool.href),
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,

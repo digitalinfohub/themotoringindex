@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Markdown } from "@/components/editorial/markdown";
+import { withBasePath } from "@/lib/paths";
 import {
   Button,
   CharCount,
@@ -628,7 +629,7 @@ export function ArticleEditor({
               <div className="border border-line bg-white p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={article.image}
+                  src={withBasePath(article.image)}
                   alt={article.imageAlt || "Selected image preview"}
                   className="h-32 w-full object-cover"
                 />

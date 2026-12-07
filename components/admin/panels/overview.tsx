@@ -349,14 +349,14 @@ export function OverviewPanel() {
               >
                 Vehicle catalogue <ArrowRight className="h-4 w-4" />
               </Button>
-              <a
+              <Link
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 border border-ink/25 bg-white px-3.5 py-2 text-[0.8125rem] font-medium text-ink transition-colors hover:border-ink hover:bg-paper"
               >
                 View public site <ArrowUpRight className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
             <div className="mt-4 border-t border-line pt-3">
               <Link

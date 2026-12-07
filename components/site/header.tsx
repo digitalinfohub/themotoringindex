@@ -72,13 +72,20 @@ export function Header({ entries }: { entries: SearchEntry[] }) {
     };
   }, [mobileOpen]);
 
+  // Build the label from parts rather than a formatted string: Node and
+  // Chromium disagree about the comma in en-GB's long date, which otherwise
+  // causes a hydration mismatch on every page.
   const today = new Intl.DateTimeFormat("en-GB", {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "Europe/London",
-  }).format(new Date("2026-12-07T12:00:00Z"));
+  })
+    .formatToParts(new Date("2026-12-07T12:00:00Z"))
+    .filter((part) => part.type !== "literal")
+    .map((part) => part.value)
+    .join(" ");
 
   return (
     <>

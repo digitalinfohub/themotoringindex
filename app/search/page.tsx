@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/editorial/breadcrumbs";
-import { SearchExplorer } from "@/components/site/search-explorer";
+import { SearchPageClient } from "@/components/site/search-page-client";
 import { buildSearchIndex } from "@/lib/search";
 import { buildMetadata } from "@/lib/seo";
 
-type Props = {
-  searchParams: Promise<{ q?: string | string[] }>;
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Search",
+  description:
+    "Search The Motoring Index across car reviews, automotive news, buying and selling guides, reference vehicles and free tools.",
+  path: "/search",
+  noindex: true,
+});
 
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const params = await searchParams;
-  const raw = Array.isArray(params.q) ? params.q[0] : params.q;
-  const query = raw?.trim();
-  return buildMetadata({
-    title: query ? `Search: ${query}` : "Search",
-    description:
-      "Search The Motoring Index across car reviews, automotive news, buying and selling guides, reference vehicles and free tools.",
-    path: "/search",
-    noindex: Boolean(query),
-  });
-}
-
-export default async function SearchPage({ searchParams }: Props) {
-  const params = await searchParams;
-  const raw = Array.isArray(params.q) ? params.q[0] : params.q;
-  const initialQuery = (raw ?? "").slice(0, 100);
+export default function SearchPage() {
   const entries = buildSearchIndex();
 
   return (
@@ -44,7 +33,17 @@ export default async function SearchPage({ searchParams }: Props) {
       </section>
       <div className="shell py-8 sm:py-10">
         <div className="mx-auto max-w-4xl">
-          <SearchExplorer entries={entries} initialQuery={initialQuery} />
+          <Suspense
+            fallback={
+              <div
+                className="h-40 border border-line bg-white/60"
+                aria-label="Loading search"
+                role="status"
+              />
+            }
+          >
+            <SearchPageClient entries={entries} />
+          </Suspense>
         </div>
       </div>
     </>

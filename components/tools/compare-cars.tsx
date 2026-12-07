@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { vehicles } from "@/lib/vehicles";
 import type { Vehicle } from "@/lib/content/types";
@@ -87,6 +88,7 @@ function SpecRowView({ row, selected }: { row: Row; selected: Vehicle[] }) {
 }
 
 export function CompareCars({ initialIds = [] }: { initialIds?: string[] }) {
+  const pathname = usePathname();
   const [selectedIds, setSelectedIds] = useState<string[]>(
     initialIds.filter((id) => vehicles.some((vehicle) => vehicle.id === id)).slice(0, MAX_CARS),
   );
@@ -105,11 +107,11 @@ export function CompareCars({ initialIds = [] }: { initialIds?: string[] }) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const url = selected.length
-      ? `/tools/compare?cars=${selected.map((car) => car.id).join(",")}`
-      : "/tools/compare";
-    window.history.replaceState(null, "", url);
-  }, [selected]);
+    const query = selected.length
+      ? `?cars=${selected.map((car) => car.id).join(",")}`
+      : "";
+    window.history.replaceState(null, "", `${pathname}${query}`);
+  }, [selected, pathname]);
 
   useEffect(() => {
     if (!notice) return;
