@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/icons";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "The page you asked for has moved, been renamed or never existed.",
+};
 
 export default function NotFound() {
   return (

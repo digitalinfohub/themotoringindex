@@ -39,7 +39,11 @@ export function buildMetadata({
     alternates: { canonical: url },
     robots: noindex
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, "max-image-preview": "large" },
+        },
     openGraph: {
       title,
       description,

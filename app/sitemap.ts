@@ -52,7 +52,7 @@ const staticPaths: { path: string; priority: number }[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-07T09:00:00Z");
+  const now = new Date();
 
   const staticEntries = staticPaths.map((entry) => ({
     url: pageUrl(entry.path),

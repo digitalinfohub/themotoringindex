@@ -69,7 +69,6 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: absoluteUrl("/") },
   authors: [{ name: site.name, url: absoluteUrl("/about") }],
   category: "Automotive",
   keywords: [
@@ -83,7 +82,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: site.locale,
-    url: absoluteUrl("/"),
     siteName: site.name,
     title: "The Motoring Index — Cars. Reviews. Knowledge.",
     description: site.description,
@@ -102,11 +100,6 @@ export const metadata: Metadata = {
     description: site.description,
     images: [absoluteUrl("/img/og.png")],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
   formatDetection: { telephone: false, address: false, email: false },
 };
 
@@ -121,6 +114,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const entries = buildSearchIndex();
+  const headerDate = new Intl.DateTimeFormat("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/London",
+  })
+    .formatToParts(new Date())
+    .filter((part) => part.type !== "literal")
+    .map((part) => part.value)
+    .join(" ");
 
   return (
     <html
@@ -129,7 +133,7 @@ export default function RootLayout({
     >
       <body>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        <Header entries={entries} />
+        <Header entries={entries} date={headerDate} />
         <main id="main">{children}</main>
         <Footer />
       </body>

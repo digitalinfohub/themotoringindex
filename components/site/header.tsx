@@ -14,7 +14,7 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Header({ entries }: { entries: SearchEntry[] }) {
+export function Header({ entries, date }: { entries: SearchEntry[]; date: string }) {
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -72,21 +72,6 @@ export function Header({ entries }: { entries: SearchEntry[] }) {
     };
   }, [mobileOpen]);
 
-  // Build the label from parts rather than a formatted string: Node and
-  // Chromium disagree about the comma in en-GB's long date, which otherwise
-  // causes a hydration mismatch on every page.
-  const today = new Intl.DateTimeFormat("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Europe/London",
-  })
-    .formatToParts(new Date("2026-12-07T12:00:00Z"))
-    .filter((part) => part.type !== "literal")
-    .map((part) => part.value)
-    .join(" ");
-
   return (
     <>
       <a href="#main" className="skip-link">
@@ -108,7 +93,7 @@ export function Header({ entries }: { entries: SearchEntry[] }) {
               </p>
               <span className="h-3 w-px bg-line" aria-hidden />
               <p className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-graphite">
-                {today}
+                {date}
               </p>
             </div>
           </div>
