@@ -37,6 +37,15 @@ export const formatNumber = (value: number, decimals = 0) =>
 export const formatMiles = (value: number) =>
   `${formatNumber(Math.round(value))} miles`;
 
+/**
+ * Avoid duplicated marques such as "MG MG4": when the model already starts
+ * with the manufacturer, show the model on its own.
+ */
+export const vehicleName = (manufacturer: string, model: string) =>
+  model.toLowerCase().startsWith(manufacturer.toLowerCase())
+    ? model
+    : `${manufacturer} ${model}`;
+
 export const pluralise = (count: number, singular: string, plural?: string) =>
   `${formatNumber(count)} ${count === 1 ? singular : plural ?? `${singular}s`}`;
 

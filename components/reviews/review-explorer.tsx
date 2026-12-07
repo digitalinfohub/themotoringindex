@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, vehicleName } from "@/lib/format";
 import { ArrowRight, ChevronDown, Reset } from "@/components/ui/icons";
 
 export type ReviewCardData = {
@@ -206,7 +206,7 @@ export function ReviewExplorer({ reviews }: { reviews: ReviewCardData[] }) {
                     {review.manufacturer} · {review.bodyType}
                   </p>
                   <h3 className="mt-1.5 text-[1.2rem] font-semibold leading-snug transition-colors group-hover:text-accent">
-                    {review.manufacturer} {review.model}
+                    {vehicleName(review.manufacturer, review.model)}
                   </h3>
                   <p className="mt-1 text-xs text-graphite">
                     {review.year} · {review.fuelType}

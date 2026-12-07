@@ -10,7 +10,7 @@ import {
   manufacturers,
   vehicles,
 } from "@/lib/vehicles";
-import { formatCurrency, formatNumber } from "@/lib/format";
+import { formatCurrency, formatNumber, vehicleName } from "@/lib/format";
 import {
   ArrowRight,
   Bolt,
@@ -442,8 +442,8 @@ export function CarFinder({ initialQuery = "" }: { initialQuery?: string }) {
                   className="relative block aspect-[3/2] overflow-hidden bg-fog"
                   aria-label={
                     vehicle.reviewSlug
-                      ? `Read the ${vehicle.manufacturer} ${vehicle.model} review`
-                      : `Compare the ${vehicle.manufacturer} ${vehicle.model}`
+                      ? `Read the ${vehicleName(vehicle.manufacturer, vehicle.model)} review`
+                      : `Compare the ${vehicleName(vehicle.manufacturer, vehicle.model)}`
                   }
                 >
                   <Image

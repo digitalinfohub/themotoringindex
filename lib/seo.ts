@@ -4,6 +4,7 @@ import { withBasePath } from "@/lib/paths";
 import type { Article, Review } from "@/lib/content/types";
 import { categoryById } from "@/lib/content/taxonomy";
 import { reviewVehicle } from "@/lib/content/reviews";
+import { vehicleName } from "@/lib/format";
 
 type MetaInput = {
   title: string;
@@ -184,7 +185,7 @@ export function reviewSchema(review: Review) {
     itemReviewed: {
       "@type": "Car",
       name: vehicle
-        ? `${vehicle.manufacturer} ${vehicle.model} ${vehicle.variant}`
+        ? `${vehicleName(vehicle.manufacturer, vehicle.model)} ${vehicle.variant}`
         : review.title,
       brand: vehicle ? { "@type": "Brand", name: vehicle.manufacturer } : undefined,
       vehicleModelDate: vehicle ? String(vehicle.year) : undefined,

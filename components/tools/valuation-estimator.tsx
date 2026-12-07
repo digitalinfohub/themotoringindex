@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { manufacturers, vehicles } from "@/lib/vehicles";
-import { clamp, formatCurrency, formatNumber } from "@/lib/format";
+import { clamp, formatCurrency, formatNumber, vehicleName } from "@/lib/format";
 import { ArrowRight, Check, Info, Reset } from "@/components/ui/icons";
 
 const CURRENT_YEAR = 2026;
@@ -311,7 +311,8 @@ export function ValuationEstimator() {
                   {formatCurrency(result.high)}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-paper/60">
-                  A modelled range for a {year} {vehicle?.manufacturer} {vehicle?.model} with{" "}
+                  A modelled range for a {year}{" "}
+                  {vehicle ? vehicleName(vehicle.manufacturer, vehicle.model) : "vehicle"} with{" "}
                   {formatNumber(result.safeMileage)} miles in {condition.toLowerCase()} condition.
                   Not an offer, a guarantee or a professional valuation.
                 </p>

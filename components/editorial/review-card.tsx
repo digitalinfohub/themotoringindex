@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Review } from "@/lib/content/types";
 import { reviewVehicle, verdictLabel } from "@/lib/content/reviews";
 import { ScoreDial } from "@/components/editorial/score";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, vehicleName } from "@/lib/format";
 import { ArrowRight } from "@/components/ui/icons";
 
 export function ReviewCard({
@@ -56,7 +56,7 @@ export function ReviewCard({
             {vehicle?.manufacturer ?? "Vehicle"} · {vehicle?.bodyType ?? "Car"}
           </p>
           <h3 className="mt-1.5 text-[1.2rem] font-semibold leading-snug transition-colors group-hover:text-accent">
-            {vehicle ? `${vehicle.manufacturer} ${vehicle.model}` : review.title}
+            {vehicle ? vehicleName(vehicle.manufacturer, vehicle.model) : review.title}
           </h3>
           {vehicle ? (
             <p className={`mt-1 text-[0.8125rem] ${dark ? "text-paper/50" : "text-graphite"}`}>

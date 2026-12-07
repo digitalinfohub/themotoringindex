@@ -3,6 +3,7 @@ import { articles, articleHref } from "@/lib/content/articles";
 import { reviews } from "@/lib/content/reviews";
 import { categoryById } from "@/lib/content/taxonomy";
 import { vehicles } from "@/lib/vehicles";
+import { vehicleName } from "@/lib/format";
 import { tools } from "@/lib/site";
 
 const staticPages: SearchEntry[] = [
@@ -169,10 +170,10 @@ export function buildSearchIndex(): SearchEntry[] {
   const vehicleEntries: SearchEntry[] = vehicles.map((vehicle) => ({
     id: `vehicle-${vehicle.id}`,
     type: "Vehicle",
-    title: `${vehicle.manufacturer} ${vehicle.model}`,
+    title: vehicleName(vehicle.manufacturer, vehicle.model),
     description: `${vehicle.variant} · ${vehicle.fuelType} · ${vehicle.bodyType}`,
     href: `/tools/car-finder?q=${encodeURIComponent(
-      `${vehicle.manufacturer} ${vehicle.model}`,
+      vehicleName(vehicle.manufacturer, vehicle.model),
     )}`,
     category: "Vehicle database",
     keywords: [

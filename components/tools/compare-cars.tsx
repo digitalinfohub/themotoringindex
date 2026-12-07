@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { vehicles } from "@/lib/vehicles";
 import type { Vehicle } from "@/lib/content/types";
-import { formatCurrency, formatNumber } from "@/lib/format";
+import { formatCurrency, formatNumber, vehicleName } from "@/lib/format";
 import {
   ArrowRight,
   Check,
@@ -364,14 +364,14 @@ export function CompareCars({ initialIds = [] }: { initialIds?: string[] }) {
                   type="button"
                   onClick={() => removeVehicle(vehicle.id)}
                   className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center bg-ink/80 text-paper transition-colors hover:bg-accent"
-                  aria-label={`Remove ${vehicle.manufacturer} ${vehicle.model} from the comparison`}
+                  aria-label={`Remove ${vehicleName(vehicle.manufacturer, vehicle.model)} from the comparison`}
                 >
                   <Close className="h-4 w-4" />
                 </button>
               </div>
               <div className="p-3.5">
                 <p className="text-sm font-semibold leading-snug text-ink">
-                  {vehicle.manufacturer} {vehicle.model}
+                  {vehicleName(vehicle.manufacturer, vehicle.model)}
                 </p>
                 <p className="mt-0.5 line-clamp-1 text-[0.6875rem] text-graphite">
                   {vehicle.variant}
@@ -508,7 +508,7 @@ export function CompareCars({ initialIds = [] }: { initialIds?: string[] }) {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[0.8125rem] font-medium text-ink">
-                            {vehicle.manufacturer} {vehicle.model}
+                            {vehicleName(vehicle.manufacturer, vehicle.model)}
                           </span>
                           <span className="block truncate text-[0.6875rem] text-graphite">
                             {vehicle.variant} · {vehicle.bodyType} · {vehicle.fuelType}
@@ -573,7 +573,7 @@ export function CompareCars({ initialIds = [] }: { initialIds?: string[] }) {
                         className="min-w-[190px] bg-paper px-3 py-4 text-left sm:px-4"
                       >
                         <span className="block text-[0.8125rem] font-semibold leading-snug text-ink">
-                          {vehicle.manufacturer} {vehicle.model}
+                          {vehicleName(vehicle.manufacturer, vehicle.model)}
                         </span>
                         <span className="mt-0.5 block text-[0.625rem] font-normal text-graphite">
                           {vehicle.year} · {vehicle.variant}
@@ -614,7 +614,7 @@ export function CompareCars({ initialIds = [] }: { initialIds?: string[] }) {
                       {highlight.label}
                     </p>
                     <p className="mt-1.5 text-sm font-semibold leading-snug text-ink">
-                      {highlight.vehicle.manufacturer} {highlight.vehicle.model}
+                      {vehicleName(highlight.vehicle.manufacturer, highlight.vehicle.model)}
                     </p>
                     <p className="mt-0.5 text-xs text-graphite">{highlight.detail}</p>
                   </div>

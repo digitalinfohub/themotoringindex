@@ -12,7 +12,7 @@ import { categoryById } from "@/lib/content/taxonomy";
 import { reviews, reviewVehicle } from "@/lib/content/reviews";
 import { vehicles } from "@/lib/vehicles";
 import { buildMetadata } from "@/lib/seo";
-import { formatDate, formatNumber } from "@/lib/format";
+import { formatDate, formatNumber, vehicleName } from "@/lib/format";
 import { tools } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
@@ -165,7 +165,7 @@ export default function HomePage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
-                      {homeReviewVehicle.manufacturer} {homeReviewVehicle.model}
+                      {vehicleName(homeReviewVehicle.manufacturer, homeReviewVehicle.model)}
                     </p>
                     <p className="mt-0.5 text-[0.6875rem] text-graphite">
                       {homeReviewVehicle.fuelType} · from £

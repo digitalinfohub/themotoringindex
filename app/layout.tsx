@@ -69,8 +69,8 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: site.url },
-  authors: [{ name: site.name, url: site.url }],
+  alternates: { canonical: absoluteUrl("/") },
+  authors: [{ name: site.name, url: absoluteUrl("/about") }],
   category: "Automotive",
   keywords: [
     "UK car reviews",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: site.locale,
-    url: site.url,
+    url: absoluteUrl("/"),
     siteName: site.name,
     title: "The Motoring Index — Cars. Reviews. Knowledge.",
     description: site.description,

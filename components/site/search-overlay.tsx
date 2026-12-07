@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { SearchEntry } from "@/lib/content/types";
 import { searchEntries } from "@/lib/search-score";
+import { withBasePath } from "@/lib/paths";
 import { ArrowRight, Close, Search } from "@/components/ui/icons";
 
 const quickLinks = [
@@ -84,7 +85,7 @@ export function SearchOverlay({
         </div>
 
         <form
-          action="/search"
+          action={withBasePath("/search")}
           method="get"
           onSubmit={() => window.setTimeout(onClose, 120)}
         >
