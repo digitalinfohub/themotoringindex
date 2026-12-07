@@ -569,7 +569,7 @@ export function ArticleEditor({
               />
               <p className="-mt-1 break-all font-mono text-[0.5625rem] text-graphite">
                 {site.url.replace("https://", "")}
-                {article.slug ? articlePath(article) : "/…"}
+                {withBasePath(article.slug ? articlePath(article) : "/…")}
               </p>
               <SelectField
                 id="article-field-author"
@@ -718,7 +718,7 @@ export function ArticleEditor({
                 </p>
                 <p className="mt-0.5 truncate text-[0.625rem] text-[#006621]">
                   {site.url.replace("https://", "")}
-                  {article.slug ? articlePath(article) : "/…"}
+                  {withBasePath(article.slug ? articlePath(article) : "/…")}
                 </p>
                 <p className="mt-1 line-clamp-2 text-[0.6875rem] leading-snug text-graphite">
                   {article.seoDescription || article.standfirst || "No description yet."}

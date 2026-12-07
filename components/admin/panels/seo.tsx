@@ -16,6 +16,7 @@ import {
 import type { SeoSettings } from "@/components/admin/types";
 import { articlePath } from "@/components/admin/store";
 import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/seo";
 import { formatNumber } from "@/lib/format";
 import { Check, Reset } from "@/components/ui/icons";
 
@@ -94,14 +95,14 @@ export function SeoPanel() {
         "@type": "Article",
         headline: preview.seoTitle || preview.title,
         description: preview.seoDescription || preview.standfirst,
-        image: [`${site.url}${preview.image}`],
+        image: [absoluteUrl(preview.image)],
         datePublished: preview.publishedAt,
         dateModified: preview.adminUpdatedAt,
         articleSection: preview.category,
         inLanguage: "en-GB",
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": `${site.url}${articlePath(preview)}`,
+          "@id": absoluteUrl(articlePath(preview)),
         },
         author: {
           "@type": "Organization",
@@ -110,7 +111,7 @@ export function SeoPanel() {
         publisher: {
           "@type": "NewsMediaOrganization",
           name: site.name,
-          url: site.url,
+          url: absoluteUrl("/"),
         },
       }
     : null;
